@@ -109,7 +109,7 @@ def init_db():
                 ("admin", generate_password_hash(initial_password)),
             )
         if not con.execute("SELECT id FROM services LIMIT 1").fetchone():
-            con.executemany(
+            cur.executemany(
                 "INSERT INTO services(name,price) VALUES(%s,%s)",
                 [
                     ("Corte de cabelo", 30),
@@ -120,7 +120,7 @@ def init_db():
                 ],
             )
         if not con.execute("SELECT time FROM schedule_slots LIMIT 1").fetchone():
-            con.executemany(
+            cur.executemany(
                 "INSERT INTO schedule_slots(time) VALUES(%s) ON CONFLICT DO NOTHING",
                 [(slot,) for slot in DEFAULT_SLOTS],
             )
