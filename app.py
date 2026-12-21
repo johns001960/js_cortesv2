@@ -109,6 +109,7 @@ def init_db():
                 ("admin", generate_password_hash(initial_password)),
             )
         if not con.execute("SELECT id FROM services LIMIT 1").fetchone():
+            cur = con.cursor()
             cur.executemany(
                 "INSERT INTO services(name,price) VALUES(%s,%s)",
                 [
