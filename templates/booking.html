@@ -17,7 +17,7 @@ function bloquearPassados(){
     const m=o.value.match(/(\d{1,2}):(\d{2})/);
     if(!m) return;
     const minutos=parseInt(m[1])*60+parseInt(m[2]);
-    if(minutos<=minutosAgora){
+    if(minutos+60<=minutosAgora){
       o.disabled=true;
       o.style.opacity='0.4';
       if(!o.textContent.includes('já passou')) o.textContent=o.value+' (já passou)';
